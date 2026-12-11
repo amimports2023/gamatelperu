@@ -390,6 +390,35 @@
     .footer-bottom{flex-direction:column;text-align:center}
     #process{padding:5rem 0}
   }
+  /* ═══ CONFIGURADOR DE PROPUESTAS ═══ */
+  #configurador{padding:7rem 0;background:var(--black);border-top:1px solid rgba(212,168,67,.12)}
+  .cfg-head{text-align:center;max-width:640px;margin:0 auto 3rem}
+  .cfg-h2{font-family:var(--font-serif);font-size:clamp(1.9rem,3vw,2.7rem);font-weight:400;color:var(--cream);margin:.6rem 0 1rem}
+  .cfg-h2 em{color:var(--gold)}
+  .cfg-sub{font-size:.92rem;font-weight:300;color:rgba(245,238,223,.6);line-height:1.8}
+  .cfg-box{max-width:860px;margin:0 auto;background:var(--espresso);border:1px solid rgba(212,168,67,.18);padding:2.5rem}
+  .cfg-steps{display:flex;gap:.5rem;margin-bottom:2rem}
+  .cfg-steps span{flex:1;height:2px;background:rgba(245,238,223,.12)}
+  .cfg-steps span.on{background:var(--gold)}
+  .cfg-step{display:none}.cfg-step.on{display:block}
+  .cfg-q{font-family:var(--font-serif);font-size:1.25rem;color:var(--cream);margin-bottom:1.2rem}
+  .cfg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .cfg-card{border:1px solid rgba(245,238,223,.15);padding:1.4rem;cursor:pointer;transition:border-color var(--t),background var(--t);text-align:left;background:none;color:var(--cream);font-family:var(--font-sans)}
+  .cfg-card:hover,.cfg-card.on{border-color:var(--gold);background:rgba(212,168,67,.06)}
+  .cfg-card strong{display:block;font-family:var(--font-serif);font-size:1.15rem;font-weight:400;margin-bottom:.4rem}
+  .cfg-card small{font-size:.8rem;font-weight:300;color:rgba(245,238,223,.6);line-height:1.6}
+  .cfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem 1.4rem}
+  .cfg-f label{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);margin-bottom:.45rem}
+  .cfg-f input,.cfg-f select,.cfg-f textarea{width:100%;padding:.8rem .9rem;background:rgba(14,10,7,.6);border:1px solid rgba(245,238,223,.15);color:var(--cream);font-family:var(--font-sans);font-size:.9rem;font-weight:300}
+  .cfg-f input:focus,.cfg-f select:focus,.cfg-f textarea:focus{outline:none;border-color:var(--gold)}
+  .cfg-f .hint{font-size:.72rem;color:rgba(245,238,223,.45);margin-top:.35rem}
+  .cfg-full{grid-column:1/-1}
+  .cfg-consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.8rem;color:rgba(245,238,223,.65);line-height:1.6;margin-top:1.4rem}
+  .cfg-consent input{margin-top:.25rem;accent-color:var(--gold)}
+  .cfg-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;gap:1rem}
+  .cfg-err{color:#e8a27c;font-size:.8rem;min-height:1.2em}
+  .cfg-summary{border-left:2px solid var(--gold);padding:1rem 1.2rem;background:rgba(212,168,67,.05);font-size:.88rem;line-height:1.8;color:rgba(245,238,223,.8);margin-bottom:1.4rem}
+  @media(max-width:640px){.cfg-box{padding:1.6rem}}
 </style>
 </head>
 <body>
@@ -447,7 +476,7 @@
     <h1 class="hero-h1">Servicios que conectan<br>el Perú con el <em>mundo</em></h1>
     <p class="hero-desc">Desde abastecimiento institucional hasta exportaciones internacionales — ofrecemos soluciones especializadas en café, cacao y bebidas premium para empresas, hoteles, ferias y eventos de alto nivel.</p>
     <div class="hero-actions">
-      <a href="index.html#contact" class="btn-gold">Solicitar Propuesta</a>
+      <a href="#configurador" class="btn-gold">Solicitar Propuesta</a>
       <a href="#overview" class="btn-ghost">Ver Servicios ↓</a>
     </div>
     <div class="hero-stats">
@@ -560,7 +589,7 @@
           <li>Universidades, aeropuertos, clínicas y entidades públicas</li>
           <li>Soporte de capacitación para el personal de la institución</li>
         </ul>
-        <a href="index.html#contact" class="btn-gold">Solicitar cotización</a>
+        <a href="#configurador" class="btn-gold" data-cfg="abastecimiento">Solicitar cotización</a>
       </div>
       <div class="srv-img-wrap rev-r">
         <img src="https://res.cloudinary.com/dgsugletk/image/upload/f_auto,q_auto,w_900,c_fill,g_auto/Gamatel_Luxury_Meetings_Coffe_With_Pisco_ww5cru" alt="Abastecimiento Institucional Gamatel" class="srv-img" loading="lazy">
@@ -596,7 +625,7 @@
           <li>Opciones desde 20 hasta miles de unidades con descuentos por volumen</li>
           <li>Entrega en Lima o envío a todo el Perú y USA</li>
         </ul>
-        <a href="index.html#contact" class="btn-gold">Diseñar mi kit</a>
+        <a href="#configurador" class="btn-gold" data-cfg="gifting">Diseñar mi kit</a>
       </div>
     </div>
   </div>
@@ -657,6 +686,79 @@
         <a href="index.html#contact" class="btn-gold">Organizar una cata</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═══════ CONFIGURADOR DE PROPUESTAS ═══════════════ -->
+<section id="configurador">
+  <div class="s-inner">
+    <div class="cfg-head">
+      <div class="s-label">Propuesta a la medida</div>
+      <h2 class="cfg-h2">Arme su propuesta en <em>tres pasos</em></h2>
+      <p class="cfg-sub">Cuéntenos qué necesita su empresa. Un ejecutivo Gamatel revisa cada solicitud y le envía una propuesta personalizada en PDF.</p>
+    </div>
+    <form class="cfg-box" id="cfgForm" name="propuesta-empresas" method="POST" action="/propuesta-recibida.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="propuesta-empresas">
+      <p hidden><label>No completar: <input name="bot-field"></label></p>
+      <input type="hidden" name="servicio" id="cfgServicio">
+      <input type="hidden" name="lead_json" id="cfgLead">
+      <div class="cfg-steps"><span class="on"></span><span></span><span></span></div>
+
+      <div class="cfg-step on" data-step="1">
+        <p class="cfg-q">¿Qué servicio le interesa?</p>
+        <div class="cfg-cards">
+          <button type="button" class="cfg-card" data-svc="abastecimiento"><strong>Abastecimiento Institucional</strong><small>Café de especialidad en grano, molido al instante en cada taza, con servicio continuo de mantenimiento en cada visita de entrega.</small></button>
+          <button type="button" class="cfg-card" data-svc="gifting"><strong>Gifting Corporativo</strong><small>Kits de degustación y canastas gourmet con la marca de su empresa. Desde 20 kits.</small></button>
+        </div>
+        <p class="cfg-sub" style="margin-top:1.4rem;font-size:.8rem">¿Ferias, exportación o catas? <a href="index.html#contact" style="color:var(--gold)">Escríbanos aquí</a>.</p>
+      </div>
+
+      <div class="cfg-step" data-step="2">
+        <div data-for="abastecimiento">
+          <p class="cfg-q">Su consumo</p>
+          <div class="cfg-grid">
+            <div class="cfg-f"><label for="a_personas">Personas en la sede</label><select id="a_personas" name="abs_personas"><option>Hasta 25</option><option>26 a 75</option><option>76 a 200</option><option>Más de 200</option></select></div>
+            <div class="cfg-f"><label for="a_kg">Consumo mensual estimado (kg)</label><input id="a_kg" name="abs_kg_mes" type="number" min="5" step="1" value="8"><p class="hint">Mínimo 5 kg al mes. Si no lo sabe, lo estimamos con usted.</p></div>
+            <div class="cfg-f"><label for="a_linea">Perfil de café</label><select id="a_linea" name="abs_linea"><option value="tradicional">Tradicional · balanceado</option><option value="achocolatado">Achocolatado · notas de cacao</option><option value="geisha">Premium Geisha · edición limitada</option><option value="asesoria">Prefiero que me asesoren</option></select></div>
+            <div class="cfg-f"><label for="a_formato">Formato</label><select id="a_formato" name="abs_formato"><option>En grano, con máquina Gamatel</option><option>En grano, tengo máquina propia</option><option>Molido para filtro</option><option>Cápsulas</option></select></div>
+            <div class="cfg-f"><label for="a_frec">Frecuencia de entrega</label><select id="a_frec" name="abs_frecuencia"><option>Mensual</option><option>Quincenal</option></select></div>
+            <div class="cfg-f"><label for="a_plazo">Plazo de contrato</label><select id="a_plazo" name="abs_plazo"><option value="mensual">Mensual</option><option value="trimestral">Trimestral</option><option value="anual">Anual</option></select></div>
+            <div class="cfg-f cfg-full"><label for="a_sedes">Sedes de entrega</label><select id="a_sedes" name="abs_sedes"><option>1 sede en Lima</option><option>Varias sedes en Lima</option><option>Lima y provincias</option></select></div>
+          </div>
+        </div>
+        <div data-for="gifting">
+          <p class="cfg-q">Su pedido de regalos</p>
+          <div class="cfg-grid">
+            <div class="cfg-f"><label for="g_kits">Cantidad de kits</label><input id="g_kits" name="gift_kits" type="number" min="20" step="1" value="50"><p class="hint">Mínimo 20 kits.</p></div>
+            <div class="cfg-f"><label for="g_ocasion">Ocasión</label><select id="g_ocasion" name="gift_ocasion"><option>Fin de año</option><option>Clientes clave</option><option>Bienvenida de colaboradores</option><option>Evento corporativo</option><option>Otra</option></select></div>
+            <div class="cfg-f"><label for="g_perso">Personalización</label><select id="g_perso" name="gift_personalizacion"><option>Tarjeta con nuestro logo</option><option>Empaque co-branded</option><option>Sin personalización</option></select></div>
+            <div class="cfg-f"><label for="g_destino">Entrega</label><select id="g_destino" name="gift_destino"><option>Lima</option><option>Todo el Perú</option><option>Estados Unidos</option></select></div>
+            <div class="cfg-f"><label for="g_fecha">Fecha deseada de entrega</label><input id="g_fecha" name="gift_fecha" type="date"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cfg-step" data-step="3">
+        <div class="cfg-summary" id="cfgSummary"></div>
+        <p class="cfg-q">Datos de su empresa</p>
+        <div class="cfg-grid">
+          <div class="cfg-f"><label for="c_ruc">RUC</label><input id="c_ruc" name="ruc" inputmode="numeric" maxlength="11" placeholder="20XXXXXXXXX" required></div>
+          <div class="cfg-f"><label for="c_rs">Razón social</label><input id="c_rs" name="razon_social" required></div>
+          <div class="cfg-f"><label for="c_nombre">Nombre y apellido</label><input id="c_nombre" name="contacto" required></div>
+          <div class="cfg-f"><label for="c_cargo">Cargo</label><input id="c_cargo" name="cargo"></div>
+          <div class="cfg-f"><label for="c_email">Correo corporativo</label><input id="c_email" name="email" type="email" required></div>
+          <div class="cfg-f"><label for="c_tel">Teléfono / WhatsApp</label><input id="c_tel" name="telefono" type="tel"></div>
+          <div class="cfg-f cfg-full"><label for="c_msg">Comentarios (opcional)</label><textarea id="c_msg" name="comentarios" rows="3"></textarea></div>
+        </div>
+        <label class="cfg-consent"><input type="checkbox" name="consentimiento" value="si" id="c_ok" required> Autorizo a GAMATEL PERU S.A.C. a tratar mis datos para elaborar y enviar esta propuesta comercial, conforme a la Ley N.° 29733 de Protección de Datos Personales.</label>
+      </div>
+
+      <div class="cfg-nav">
+        <button type="button" class="btn-ghost" id="cfgBack" style="visibility:hidden">← Atrás</button>
+        <span class="cfg-err" id="cfgErr" role="alert"></span>
+        <button type="button" class="btn-gold" id="cfgNext">Continuar →</button>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -840,6 +942,49 @@
     document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
     if(!wasOpen)item.classList.add('open');
   }
+</script>
+<script>
+/* Configurador de propuestas: wizard de 3 pasos, envía a Netlify Forms (propuesta-empresas).
+   Sin precios en el navegador: el equipo Gamatel revisa y cotiza cada solicitud. */
+(function(){
+  const f=document.getElementById('cfgForm');if(!f)return;
+  const steps=[...f.querySelectorAll('.cfg-step')],bars=[...f.querySelectorAll('.cfg-steps span')];
+  const back=document.getElementById('cfgBack'),next=document.getElementById('cfgNext'),err=document.getElementById('cfgErr');
+  const v=id=>document.getElementById(id).value.trim();
+  let i=0,svc='';
+  function pick(s){svc=s;document.getElementById('cfgServicio').value=s;
+    f.querySelectorAll('.cfg-card').forEach(c=>c.classList.toggle('on',c.dataset.svc===s));
+    f.querySelectorAll('[data-for]').forEach(b=>{b.style.display=b.dataset.for===s?'':'none';b.querySelectorAll('input,select').forEach(x=>x.disabled=b.dataset.for!==s)});}
+  function show(n){i=n;steps.forEach((s,k)=>s.classList.toggle('on',k===n));bars.forEach((b,k)=>b.classList.toggle('on',k<=n));
+    back.style.visibility=n?'visible':'hidden';next.textContent=n===2?'Solicitar propuesta':'Continuar →';err.textContent='';
+    if(n===2)summary();}
+  function summary(){const s=document.getElementById('cfgSummary');
+    s.innerHTML=svc==='abastecimiento'
+      ?`<strong>Abastecimiento Institucional</strong><br>${Math.max(5,+v('a_kg')||5)} kg al mes · ${document.getElementById('a_linea').selectedOptions[0].text} · ${v('a_formato')} · entrega ${v('a_frec').toLowerCase()} · contrato ${v('a_plazo')}`
+      :`<strong>Gifting Corporativo</strong><br>${Math.max(20,+v('g_kits')||20)} kits · ${v('g_ocasion')} · ${v('g_perso')} · entrega en ${v('g_destino')}`;}
+  function lead(){const hoy=new Date().toISOString().slice(0,10);
+    const base={cliente:v('c_rs'),razon_social:v('c_rs'),ruc:v('c_ruc'),contacto:v('c_nombre'),cargo:v('c_cargo'),email:v('c_email'),telefono:v('c_tel'),fecha:hoy,origen:'configurador web'};
+    if(svc==='abastecimiento'){const l=v('a_linea'),maq=v('a_formato').includes('máquina Gamatel');
+      return {...base,servicios:maq?['maquina','suministro']:['suministro'],
+        suministro:{lineas:l==='asesoria'?[]:[{linea:l,kg_mes:Math.max(5,+v('a_kg')||5)}],plazo:v('a_plazo'),frecuencia:v('a_frec'),formato:v('a_formato'),sedes:v('a_sedes'),personas:v('a_personas')}};}
+    return {...base,servicios:['gifting'],gifting:{kits:Math.max(20,+v('g_kits')||20),ocasion:v('g_ocasion'),personalizacion:v('g_perso'),destino:v('g_destino'),fecha:v('g_fecha')}};}
+  function ok(){
+    if(i===0&&!svc)return 'Elija un servicio para continuar.';
+    if(i===1&&svc==='abastecimiento'&&(+v('a_kg')||0)<5)return 'El consumo mínimo es 5 kg al mes.';
+    if(i===1&&svc==='gifting'&&(+v('g_kits')||0)<20)return 'El pedido mínimo es de 20 kits.';
+    if(i===2){if(!/^(10|15|17|20)\d{9}$/.test(v('c_ruc')))return 'Ingrese un RUC válido de 11 dígitos.';
+      if(!v('c_rs')||!v('c_nombre'))return 'Complete razón social y nombre.';
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('c_email')))return 'Ingrese un correo válido.';
+      if(!document.getElementById('c_ok').checked)return 'Necesitamos su autorización para tratar sus datos.';}
+    return '';}
+  f.querySelectorAll('.cfg-card').forEach(c=>c.addEventListener('click',()=>{pick(c.dataset.svc);show(1)}));
+  back.addEventListener('click',()=>show(Math.max(0,i-1)));
+  next.addEventListener('click',()=>{const e=ok();if(e){err.textContent=e;return}
+    if(i<2)return show(i+1);
+    document.getElementById('cfgLead').value=JSON.stringify(lead());next.disabled=true;next.textContent='Enviando…';f.submit();});
+  document.querySelectorAll('[data-cfg]').forEach(a=>a.addEventListener('click',()=>{pick(a.dataset.cfg);show(1)}));
+  pick('');f.querySelectorAll('[data-for]').forEach(b=>b.style.display='none');
+})();
 </script>
 </body>
 </html>
